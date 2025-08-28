@@ -65,6 +65,12 @@ class ControlReceiver(ReceiverBasic):
 
         import traceback
 
+        # Check if control is None
+        if self.control is None:
+            message = f"Control is None, cannot execute method {method_name}"
+            print_with_color(f"Warning: {message}", "yellow")
+            return message
+
         try:
             method = getattr(self.control, method_name)
             result = method(**params)

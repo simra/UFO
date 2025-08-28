@@ -77,7 +77,7 @@ class Config:
             Warning(f"Agent {agent} not found in the configurations.")
             return
 
-        if configs[agent]["API_TYPE"].lower() == "aoai":
+        if configs[agent]["API_TYPE"].lower() in ["aoai", "aoai-identity"]:
             if "deployments" not in configs[agent]["API_BASE"]:
                 configs[agent]["API_BASE"] = (
                     "{endpoint}/openai/deployments/{deployment_name}/chat/completions?api-version={api_version}".format(

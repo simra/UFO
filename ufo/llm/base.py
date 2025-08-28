@@ -25,6 +25,7 @@ class BaseService(abc.ABC):
         service_map = {
             "openai": "OpenAIService",
             "aoai": "OpenAIService",
+            "aoai-identity": "OpenAIService",
             "azure_ad": "OpenAIService",
             "qwen": "QwenService",
             "deepseek": "DeepSeekService",
@@ -41,7 +42,7 @@ class BaseService(abc.ABC):
         }
         service_name = service_map.get(name, None)
         if service_name:
-            if name in ["aoai", "azure_ad", "operator"]:
+            if name in ["aoai", "aoai-identity", "azure_ad", "operator"]:
                 module = import_module(".openai", package="ufo.llm")
             elif service_name == "CustomService":
                 custom_model = "llava" if "llava" in model_name else model_name

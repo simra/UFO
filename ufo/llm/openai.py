@@ -34,7 +34,7 @@ class BaseOpenAIService(BaseService):
         self.max_retry = self.config["MAX_RETRY"]
         self.prices = self.config.get("PRICES", {})
         self.agent_type = agent_type
-        assert api_provider in ["openai", "aoai", "azure_ad"], "Invalid API Provider"
+        assert api_provider in ["openai", "aoai", "aoai-identity", "azure_ad"], "Invalid API Provider"
 
         self.client: OpenAI = OpenAIService.get_openai_client(
             api_provider,
@@ -262,6 +262,18 @@ class BaseOpenAIService(BaseService):
                     api_version=api_version,
                     azure_endpoint=api_base,
                     api_key=api_key,
+                )
+            elif api_type=="aoai-identity":
+                from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+
+                credential = DefaultAzureCredential()
+                token_provider = get_bearer_token_provider(credential, "https://cognitiveservices.azure.com/.default")
+                client = AzureOpenAI(
+                    max_retries=max_retry,
+                    timeout=timeout,
+                    api_version=api_version,
+                    azure_endpoint=api_base,
+                    azure_ad_token_provider=token_provider,
                 )
             else:
                 assert (
